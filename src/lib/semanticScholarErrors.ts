@@ -1,7 +1,7 @@
-import { SemanticScholarError } from "./apicall";
+import { apiCallError } from "./apicall";
 
 export function handleSemanticScholarError(error: unknown): Response {
-  if (error instanceof SemanticScholarError) {
+  if (error instanceof apiCallError) {
     console.error("Semantic Scholar request failed:", {
       url: error.url,
       status: error.status,
